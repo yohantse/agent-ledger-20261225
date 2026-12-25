@@ -24,6 +24,6 @@ test('break-even threshold produces zero net value',()=>{
   assert.ok(Math.abs(at.net)<1e-8);
 });
 test('reject invalid values',()=>{
-  for(const change of [{team:-1},{team:1.5},{capture:101},{rate:NaN},{draft:Infinity}])
+  for(const change of [{team:0},{team:-1},{team:1.5},{capture:101},{rate:NaN},{draft:Infinity}])
     assert.throws(()=>calculate({...base,...change}),RangeError);
 });
