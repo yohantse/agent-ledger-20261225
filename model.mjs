@@ -5,7 +5,7 @@ export function calculate(input) {
   for (const key of keys) {
     if (!Number.isFinite(input[key]) || input[key] < 0) throw new RangeError('Invalid ' + key);
   }
-  if (!Number.isInteger(input.team) || input.capture > 100) throw new RangeError('Invalid team or capture');
+  if (!Number.isInteger(input.team) || input.team < 1 || input.capture > 100) throw new RangeError('Invalid team or capture');
   const {team, baseline, draft, review, rework, rate, seat, usage, capture} = input;
   const scale = team * WEEKS;
   const grossHours = (baseline - draft) * scale;
