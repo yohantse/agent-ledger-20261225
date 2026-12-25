@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Model coding agent economics with review, rework and captured developer capacity.">
+<title>Agent Ledger | Coding agent economics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav"><span class="brand"><span class="mark">▥</span> Agent Ledger</span><a href="#method">Methodology ↗</a></div></header>
+<main class="wrap">
+<section class="intro"><div class="eyebrow">ENGINEERING ECONOMICS / FIELD TOOL 01</div><h1>What does your coding agent<br>actually save?</h1><p>Price the whole workflow. Separate drafting gains from the time people spend reviewing and fixing the result.</p></section>
+<div class="layout">
+<section class="panel inputs"><div class="section-head"><div><div class="eyebrow">01 / ASSUMPTIONS</div><h2>Model the workflow</h2></div><button id="reset" type="button">Reset</button></div>
+<p class="hint">Illustrative defaults. Enter your own measured values.</p>
+<form id="inputs" autocomplete="off">
+<fieldset><legend>Team &amp; baseline</legend><div class="grid">
+<label>Developers<input id="team" type="number" min="1" max="100000" step="1" value="5" required></label>
+<label>Hourly cost / developer ($)<input id="rate" type="number" min="0" max="1000000" step="any" value="100" required></label>
+</div></fieldset>
+<fieldset><legend>Hours per developer / week</legend><div class="grid">
+<label>Manual task time<input id="baseline" type="number" min="0" max="168" step="any" value="10" required></label>
+<label>Agent-assisted drafting<input id="draft" type="number" min="0" max="168" step="any" value="5" required></label>
+<label>Human review<input id="review" type="number" min="0" max="168" step="any" value="1" required></label>
+<label>Rework &amp; fixes<input id="rework" type="number" min="0" max="168" step="any" value="1" required></label>
+</div><p class="hint">Use comparable tasks. Include prompting and waiting in drafting time. Count fixes only once.</p></fieldset>
+<fieldset><legend>Costs &amp; capture</legend><div class="grid">
+<label>Seat cost / month ($)<input id="seat" type="number" min="0" max="1000000" step="any" value="30" required></label>
+<label>Extra API spend / month ($)<input id="usage" type="number" min="0" max="10000000" step="any" value="50" required></label>
+<label>Value captured (%)<input id="capture" type="number" min="0" max="100" step="any" value="60" required></label>
+</div><p class="hint">Capture is the share of positive capacity you can turn into useful work. Avoid double-counting included API usage.</p></fieldset>
+</form></section>
+<section class="panel results" aria-live="polite"><div class="eyebrow">02 / MONTHLY ESTIMATE</div><h2>Decision summary</h2>
+<div id="output"><div class="hero"><div class="small">Net monthly value</div><strong id="net"></strong><div id="verdict"></div></div>
+<div class="metrics"><div><span>Annual net value</span><b id="annual"></b></div><div><span>Net ROI on tool spend</span><b id="roi"></b></div></div>
+<h3>Time ledger</h3><div class="ledger"><div><span>Gross drafting time saved</span><b id="gross"></b></div><div><span>Human review</span><b id="reviewH"></b></div><div><span>Rework</span><b id="reworkH"></b></div><div class="total"><span>Net capacity</span><b id="hours"></b></div></div>
+<h3>Money ledger</h3><div class="ledger"><div><span>Capacity value after capture</span><b id="value"></b></div><div><span>Seats + API spend</span><b id="cost"></b></div></div>
+<div class="threshold"><span>Break-even gross hours saved</span><b id="breakEven"></b><small>Per developer per week, before review and rework.</small></div>
+</div><p id="error" hidden>Enter valid numbers in all fields to calculate.</p></section>
+</div>
+<section id="method" class="method"><div class="eyebrow">03 / NOTES</div><h2>How the math works</h2><p>Monthly hours use 4 working weeks (48 per year). Gross hours = (manual time − assisted drafting) × developers × 4. Net capacity subtracts review and rework. Positive capacity is multiplied by hourly cost and the capture rate. Negative capacity is charged at the full hourly cost.</p><p>Net value subtracts monthly seat and API costs. ROI is net value divided by tool spend. Break-even is the gross time reduction needed to cover review, rework and spend. With no capture or hourly value, positive spend cannot break even. Zero spend has no defined ROI.</p><p>These are planning estimates, not cash savings. Measure comparable tasks and track escaped defects before using the result for a purchase decision. For broader programs, see <a href="https://ctaio.dev/en/ai-roi/calculator/">CTAIO’s AI ROI calculator</a>.</p></section>
+</main><footer class="wrap">Agent Ledger · Local calculations in your browser</footer><script type="module" src="app.mjs"></script>
+</body></html>
